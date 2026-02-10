@@ -1,0 +1,80 @@
+{
+  "interval": 60000,
+  "degradedThreshold": 95,
+  "alertCooldown": 300000,
+  "endpoints": [
+    {
+      "name": "Public API Test",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "method": "GET",
+      "interval": 30000,
+      "timeout": 10000,
+      "expectedStatus": [200],
+      "maxResponseTime": 2000,
+      "expectedSchema": {
+        "type": "object",
+        "required": ["userId", "id", "title", "body"]
+      }
+    },
+    {
+      "name": "GitHub API",
+      "url": "https://api.github.com",
+      "method": "GET",
+      "interval": 60000,
+      "expectedStatus": [200],
+      "headers": {
+        "User-Agent": "API-Sentinel/1.0"
+      }
+    },
+    {
+      "name": "Example Protected API",
+      "url": "https://api.example.com/protected",
+      "method": "GET",
+      "interval": 120000,
+      "timeout": 15000,
+      "expectedStatus": [200, 201],
+      "maxResponseTime": 3000,
+      "auth": {
+        "type": "bearer",
+        "token": "${API_TOKEN}"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  ],
+  "alerts": {
+    "console": true,
+    "email": {
+      "enabled": false,
+      "smtp": {
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "secure": false,
+        "auth": {
+          "user": "${EMAIL_USER}",
+          "pass": "${EMAIL_PASS}"
+        }
+      },
+      "from": "alerts@example.com",
+      "to": "admin@example.com"
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "https://hooks.example.com/api-sentinel",
+      "headers": {
+        "Authorization": "Bearer ${WEBHOOK_TOKEN}",
+        "Content-Type": "application/json"
+      }
+    },
+    "slack": {
+      "enabled": false,
+      "webhookUrl": "${SLACK_WEBHOOK_URL}"
+    },
+    "telegram": {
+      "enabled": false,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "chatId": "${TELEGRAM_CHAT_ID}"
+    }
+  }
+}

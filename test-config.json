@@ -1,0 +1,73 @@
+{
+  "interval": 60000,
+  "degradedThreshold": 95,
+  "alertCooldown": 300000,
+  "endpoints": [
+    {
+      "name": "Example API",
+      "url": "https://api.example.com/health",
+      "method": "GET",
+      "interval": 30000,
+      "timeout": 10000,
+      "expectedStatus": [
+        200,
+        204
+      ],
+      "maxResponseTime": 2000,
+      "expectedContent": "ok",
+      "headers": {
+        "User-Agent": "API-Sentinel/1.0"
+      },
+      "auth": {
+        "type": "bearer",
+        "token": "${API_TOKEN}"
+      }
+    },
+    {
+      "name": "Public API",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "method": "GET",
+      "expectedSchema": {
+        "type": "object",
+        "required": [
+          "userId",
+          "id",
+          "title"
+        ]
+      }
+    }
+  ],
+  "alerts": {
+    "console": true,
+    "email": {
+      "enabled": false,
+      "smtp": {
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "secure": false,
+        "auth": {
+          "user": "${EMAIL_USER}",
+          "pass": "${EMAIL_PASS}"
+        }
+      },
+      "from": "alerts@example.com",
+      "to": "admin@example.com"
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "https://hooks.example.com/api-sentinel",
+      "headers": {
+        "Authorization": "Bearer ${WEBHOOK_TOKEN}"
+      }
+    },
+    "slack": {
+      "enabled": false,
+      "webhookUrl": "${SLACK_WEBHOOK_URL}"
+    },
+    "telegram": {
+      "enabled": false,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "chatId": "${TELEGRAM_CHAT_ID}"
+    }
+  }
+}
